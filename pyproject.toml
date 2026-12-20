@@ -1,0 +1,21 @@
+[project]
+name = "cinematch"
+version = "0.1.0"
+description = "A content-based movie recommender built with MovieLens and Streamlit."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.2,<4",
+    "scikit-learn>=1.6,<2",
+    "streamlit>=1.42,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
