@@ -44,6 +44,11 @@ def test_suggests_a_misspelled_title_for_confirmation(catalog):
     assert catalog.suggest_titles("I loved Jurrasic Park")[0] == 20
 
 
+def test_suggests_completions_for_partial_titles(catalog):
+    assert catalog.suggest_titles("Jurassic") == [20]
+    assert catalog.suggest_titles("The Matr") == [11]
+
+
 def test_recommendations_exclude_favorites_respect_limit_and_explain_matches(catalog):
     recommendations = catalog.recommend([32, 51], limit=2)
 

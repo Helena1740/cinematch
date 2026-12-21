@@ -101,13 +101,20 @@ class MovieRecommender:
         return list(movie_ids), list(ambiguous)
 
     def suggest_titles(self, sentence: str, limit: int = 4) -> list[int]:
-        """Offer possible spellings for the user to confirm."""
+        """Offer title completions and possible spellings for confirmation."""
         text = request_text(sentence)
         if len(text) < 4:
             return []
 
-        aliases = get_close_matches(text, self.aliases, n=limit * 2, cutoff=0.80)
-        movie_ids = dict.fromkeys(movie_id for name in aliases for movie_id in sorted(self.aliases[name]))
+        prefix = re.sub(r"^(?:the|a|an) ", "", text) + " "
+        completions = sorted(
+            (alias for alias in self.aliases if re.sub(r"^(?:the|a|an) ", "", alias).startswith(prefix)),
+            key=lambda alias: (len(alias), alias),
+        )
+        spellings = get_close_matches(text, self.aliases, n=limit * 2, cutoff=0.80)
+        movie_ids = dict.fromkeys(
+            movie_id for alias in [*completions, *spellings] for movie_id in sorted(self.aliases[alias])
+        )
         return list(movie_ids)[:limit]
 
     def recommend(self, favorite_ids: list[int], limit: int = 5) -> pd.DataFrame:

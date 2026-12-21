@@ -60,9 +60,10 @@ def main() -> None:
     with st.form("movie_search", border=True):
         query = st.text_input(
             "Favorite movies",
-            placeholder="Amélie or I like The Matrix and Jurassic Park",
+            placeholder="Inception or I like The Matrix and Jurassic Park",
         )
         st.form_submit_button("🔎 Find matches", type="primary")
+        st.caption("Search the September 2018 MovieLens catalog by title or in a sentence.")
 
     matched, ambiguous = catalog.match_titles(query)
     confirmed = None
@@ -77,7 +78,10 @@ def main() -> None:
                 key=f"suggestion:{query}",
             )
         else:
-            st.warning("No titles matched. Try the full title or search the catalog below.")
+            st.warning(
+                "No title matched in this MovieLens snapshot. Newer films may be missing. "
+                "Try Inception, or search the catalog below."
+            )
     if ambiguous:
         st.info(
             f"Multiple movies match {', '.join(ambiguous)}. "
